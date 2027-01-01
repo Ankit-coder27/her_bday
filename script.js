@@ -72,23 +72,56 @@ function createSparkle(x, y) {
     }, 900);
 }
 
-
-// Desktop mouse effect
+// ✨ BRIGHT DESKTOP SPARKLE TRAIL
 
 let lastSparkle = 0;
 
-document.addEventListener("mousemove", (event) => {
+document.addEventListener("pointermove", (event) => {
 
     const now = Date.now();
 
-    if (now - lastSparkle > 70) {
+    if (now - lastSparkle > 45) {
 
-        createSparkle(event.clientX, event.clientY);
+        const sparkle = document.createElement("div");
+
+        sparkle.innerHTML = "✨";
+
+        sparkle.style.position = "fixed";
+        sparkle.style.left = event.clientX + "px";
+        sparkle.style.top = event.clientY + "px";
+        sparkle.style.fontSize = "25px";
+        sparkle.style.pointerEvents = "none";
+        sparkle.style.zIndex = "99999";
+        sparkle.style.filter = "drop-shadow(0 0 8px #ff69b4)";
+
+        document.body.appendChild(sparkle);
+
+        sparkle.animate(
+            [
+                {
+                    opacity: 1,
+                    transform: "scale(1) translateY(0)"
+                },
+                {
+                    opacity: 0,
+                    transform: "scale(0) translateY(-45px)"
+                }
+            ],
+            {
+                duration: 1000,
+                easing: "ease-out"
+            }
+        );
+
+        setTimeout(() => sparkle.remove(), 1000);
 
         lastSparkle = now;
     }
 
 });
+
+
+
 
 
 // 📱 Mobile touch effect
