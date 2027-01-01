@@ -133,3 +133,27 @@ document.addEventListener("touchstart", (event) => {
     createSparkle(touch.clientX, touch.clientY);
 
 });
+// ❤️ ENTER THE LITTLE UNIVERSE
+
+const enterButton = document.getElementById("enterButton");
+
+const welcomeScreen = document.querySelector(".welcome-screen");
+
+const birthdayScreen = document.getElementById("birthdayScreen");
+
+enterButton.addEventListener("click", () => {
+
+    // Fade out the welcome screen
+    welcomeScreen.style.transition = "opacity 1.5s ease";
+    welcomeScreen.style.opacity = "0";
+
+    // Show birthday screen after the transition
+    setTimeout(() => {
+
+        welcomeScreen.style.display = "none";
+
+        birthdayScreen.style.display = "flex";
+
+    }, 1500);
+
+});
