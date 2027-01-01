@@ -306,3 +306,298 @@ body {
         transform: translateY(-15px);
     }
 }
+
+/* =================================
+   🌹 DREAMY BIRTHDAY CAKE
+================================= */
+
+.birthday-screen {
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.birthday-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* Cake container */
+
+.cake-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 65px auto 45px;
+}
+
+.cake {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 15px 20px rgba(40, 0, 20, 0.25));
+}
+
+/* Cake tiers */
+
+.cake-tier {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative;
+
+    border: 3px solid #ffe0e9;
+    border-bottom: 7px solid #d85d89;
+
+    background: linear-gradient(
+        135deg,
+        #ffd5e2,
+        #f8a9c5,
+        #ffdae7
+    );
+
+    box-shadow:
+        inset 0 8px 12px rgba(255,255,255,0.5),
+        0 5px 10px rgba(60,0,30,0.2);
+}
+
+.tier-top {
+    width: 130px;
+    height: 75px;
+    border-radius: 25px 25px 12px 12px;
+    z-index: 3;
+}
+
+.tier-middle {
+    width: 190px;
+    height: 85px;
+    border-radius: 20px 20px 12px 12px;
+    z-index: 2;
+}
+
+.tier-bottom {
+    width: 250px;
+    height: 95px;
+    border-radius: 20px 20px 15px 15px;
+    z-index: 1;
+}
+
+.cake-tier span {
+    font-size: 22px;
+    animation: flowerFloat 3s ease-in-out infinite;
+}
+
+.cake-tier span:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Golden cake decorations */
+
+.cake-tier::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #e8bd69;
+    box-shadow: 0 0 8px #ffe4a3;
+}
+
+/* Candles */
+
+.candles {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    height: 65px;
+    position: relative;
+    z-index: 5;
+}
+
+.candle {
+    position: relative;
+    width: 12px;
+    height: 55px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #fff0b5,
+        #fff0b5 5px,
+        #e7a9c3 5px,
+        #e7a9c3 10px
+    );
+
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* Candle flames */
+
+.flame {
+    position: absolute;
+    top: -22px;
+    left: 1px;
+
+    width: 10px;
+    height: 19px;
+
+    background: radial-gradient(
+        ellipse at bottom,
+        #ffb347,
+        #ffdc65,
+        #fff7c7
+    );
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    box-shadow: 0 0 15px #ffc85c;
+
+    animation: flameFlicker 0.7s infinite alternate;
+}
+
+@keyframes flameFlicker {
+    from {
+        transform: rotate(-45deg) scale(0.9);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: rotate(-40deg) scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Make a wish button */
+
+.wish-button {
+    display: block;
+    margin: 30px auto;
+
+    padding: 17px 35px;
+
+    border: 1px solid #ffe1b0;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e5,
+        #e88bad
+    );
+
+    color: #782744;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(255,180,210,0.3);
+
+    transition: 0.3s ease;
+}
+
+.wish-button:hover {
+    transform: translateY(-5px) scale(1.05);
+
+    box-shadow: 0 12px 30px rgba(255,180,210,0.5);
+}
+
+/* Hidden birthday wish message */
+
+.wish-message {
+    display: none;
+
+    max-width: 550px;
+    margin: 35px auto;
+
+    padding: 30px;
+
+    background: rgba(255,255,255,0.12);
+
+    border: 1px solid rgba(255,220,230,0.5);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(10px);
+
+    animation: birthdayAppear 1.5s ease;
+}
+
+.wish-message h3 {
+    font-size: 25px;
+    color: #ffe1ec;
+    margin-bottom: 20px;
+}
+
+.wish-message p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.wish-message h2 {
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+/* Confetti container */
+
+#confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+    .tier-top {
+        width: 105px;
+    }
+
+    .tier-middle {
+        width: 155px;
+    }
+
+    .tier-bottom {
+        width: 205px;
+    }
+
+    .cake-container {
+        margin-top: 55px;
+    }
+
+    .cake-tier span {
+        font-size: 17px;
+    }
+
+    .birthday-small {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .wish-message {
+        padding: 20px;
+    }
+
+}
