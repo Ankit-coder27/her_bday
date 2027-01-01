@@ -24,35 +24,34 @@ function createPetal() {
 setInterval(createPetal, 500);
 
 
-// 💗 HEART AND SPARKLE MOUSE TRAIL
+// 💗 HEART AND SPARKLE TRAIL
+
+let trailCounter = 0;
 
 function createSparkle(x, y) {
+
     const sparkle = document.createElement("div");
 
-    const symbols = ["✨", "💗", "♡", "💕"];
+    const symbols = ["💗", "✨", "💕", "✨", "♡", "✨"];
 
-    sparkle.innerHTML =
-        symbols[Math.floor(Math.random() * symbols.length)];
+    sparkle.innerHTML = symbols[trailCounter % symbols.length];
+
+    trailCounter++;
 
     sparkle.style.position = "fixed";
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
     sparkle.style.pointerEvents = "none";
-    sparkle.style.fontSize = "23px";
+    sparkle.style.fontSize = "25px";
     sparkle.style.zIndex = "99999";
+    sparkle.style.filter = "drop-shadow(0 0 8px #ff69b4)";
 
     document.body.appendChild(sparkle);
 
     sparkle.animate(
         [
-            {
-                opacity: 1,
-                transform: "scale(1) translateY(0)"
-            },
-            {
-                opacity: 0,
-                transform: "scale(0.2) translateY(-45px)"
-            }
+            { opacity: 1, transform: "scale(1) translateY(0)" },
+            { opacity: 0, transform: "scale(0.2) translateY(-45px)" }
         ],
         {
             duration: 1000,
@@ -62,16 +61,6 @@ function createSparkle(x, y) {
 
     setTimeout(() => sparkle.remove(), 1000);
 }
-
-let lastSparkle = 0;
-
-document.addEventListener("pointermove", (event) => {
-    const now = Date.now();
-
-    if (now - lastSparkle > 65) {
-        createSparkle(event.clientX, event.clientY);
-        lastSparkle = now;
-    }
 });
 
 
