@@ -214,3 +214,95 @@ body {
         font-size: 11px;
     }
 }
+/* 🎂 BIRTHDAY CELEBRATION SCREEN */
+
+.birthday-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at top, #8b315c, transparent 55%),
+        linear-gradient(135deg, #4a1735, #8f315b, #d45d85);
+
+    color: #fff5f8;
+}
+
+.birthday-content {
+    max-width: 750px;
+    animation: birthdayAppear 2s ease;
+}
+
+.birthday-small {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #ffdca8;
+    margin-bottom: 30px;
+}
+
+.birthday-content h1 {
+    font-size: clamp(35px, 8vw, 70px);
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+
+    text-shadow: 0 0 25px rgba(255, 210, 230, 0.5);
+}
+
+.birthday-content h2 {
+    font-size: clamp(40px, 9vw, 75px);
+    color: #ffd3e2;
+    letter-spacing: 8px;
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 25px #ff9fbe;
+}
+
+.birthday-emoji {
+    font-size: 85px;
+    margin: 25px 0;
+
+    animation: cakeFloat 2.5s ease-in-out infinite;
+}
+
+.birthday-message {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: auto;
+}
+
+.birthday-signature {
+    margin-top: 35px;
+    font-size: 17px;
+    color: #ffdca8;
+    font-style: italic;
+}
+
+@keyframes birthdayAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
