@@ -1,11 +1,10 @@
-// 🌸 FLOATING PETALS AND HEARTS
+// 🌸 FLOATING FLOWERS AND HEARTS
 
 const petalsContainer = document.querySelector(".petals-container");
 
 const decorations = ["🌸", "🌷", "💗", "🌹", "✨", "♡"];
 
 function createPetal() {
-
     const petal = document.createElement("div");
 
     petal.classList.add("petal");
@@ -14,39 +13,33 @@ function createPetal() {
         decorations[Math.floor(Math.random() * decorations.length)];
 
     petal.style.left = Math.random() * 100 + "vw";
-
     petal.style.fontSize = (15 + Math.random() * 20) + "px";
-
     petal.style.animationDuration = (7 + Math.random() * 10) + "s";
 
     petalsContainer.appendChild(petal);
 
-    setTimeout(() => {
-        petal.remove();
-    }, 17000);
+    setTimeout(() => petal.remove(), 17000);
 }
-
-// Create floating decorations continuously
 
 setInterval(createPetal, 500);
 
 
-// ✨ MAGICAL MOUSE TRAIL
+// 💗 HEART AND SPARKLE MOUSE TRAIL
 
 function createSparkle(x, y) {
-
     const sparkle = document.createElement("div");
 
-    sparkle.innerHTML = ["✨", "♡", "💗"][
-        Math.floor(Math.random() * 3)
-    ];
+    const symbols = ["✨", "💗", "♡", "💕"];
+
+    sparkle.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
 
     sparkle.style.position = "fixed";
     sparkle.style.left = x + "px";
     sparkle.style.top = y + "px";
     sparkle.style.pointerEvents = "none";
-    sparkle.style.fontSize = "18px";
-    sparkle.style.zIndex = "9999";
+    sparkle.style.fontSize = "23px";
+    sparkle.style.zIndex = "99999";
 
     document.body.appendChild(sparkle);
 
@@ -58,82 +51,31 @@ function createSparkle(x, y) {
             },
             {
                 opacity: 0,
-                transform: "scale(0.3) translateY(-35px)"
+                transform: "scale(0.2) translateY(-45px)"
             }
         ],
         {
-            duration: 900,
+            duration: 1000,
             easing: "ease-out"
         }
     );
 
-    setTimeout(() => {
-        sparkle.remove();
-    }, 900);
+    setTimeout(() => sparkle.remove(), 1000);
 }
-
-// ✨ BRIGHT DESKTOP SPARKLE TRAIL
 
 let lastSparkle = 0;
 
 document.addEventListener("pointermove", (event) => {
-
     const now = Date.now();
 
-    if (now - lastSparkle > 45) {
-
-        const sparkle = document.createElement("div");
-
-        sparkle.innerHTML = "✨";
-
-        sparkle.style.position = "fixed";
-        sparkle.style.left = event.clientX + "px";
-        sparkle.style.top = event.clientY + "px";
-        sparkle.style.fontSize = "25px";
-        sparkle.style.pointerEvents = "none";
-        sparkle.style.zIndex = "99999";
-        sparkle.style.filter = "drop-shadow(0 0 8px #ff69b4)";
-
-        document.body.appendChild(sparkle);
-
-        sparkle.animate(
-            [
-                {
-                    opacity: 1,
-                    transform: "scale(1) translateY(0)"
-                },
-                {
-                    opacity: 0,
-                    transform: "scale(0) translateY(-45px)"
-                }
-            ],
-            {
-                duration: 1000,
-                easing: "ease-out"
-            }
-        );
-
-        setTimeout(() => sparkle.remove(), 1000);
-
+    if (now - lastSparkle > 65) {
+        createSparkle(event.clientX, event.clientY);
         lastSparkle = now;
     }
-
 });
 
 
-
-
-
-// 📱 Mobile touch effect
-
-document.addEventListener("touchstart", (event) => {
-
-    const touch = event.touches[0];
-
-    createSparkle(touch.clientX, touch.clientY);
-
-});
-// ❤️ ENTER THE LITTLE UNIVERSE
+// 🎂 ENTER THE LITTLE UNIVERSE
 
 const enterButton = document.getElementById("enterButton");
 
@@ -141,19 +83,23 @@ const welcomeScreen = document.querySelector(".welcome-screen");
 
 const birthdayScreen = document.getElementById("birthdayScreen");
 
-enterButton.addEventListener("click", () => {
+if (enterButton && welcomeScreen && birthdayScreen) {
 
-    // Fade out the welcome screen
-    welcomeScreen.style.transition = "opacity 1.5s ease";
-    welcomeScreen.style.opacity = "0";
+    enterButton.addEventListener("click", function () {
 
-    // Show birthday screen after the transition
-    setTimeout(() => {
+        welcomeScreen.style.transition = "opacity 1.5s ease";
+        welcomeScreen.style.opacity = "0";
 
-        welcomeScreen.style.display = "none";
+        setTimeout(() => {
 
-        birthdayScreen.style.display = "flex";
+            welcomeScreen.style.display = "none";
 
-    }, 1500);
+            birthdayScreen.style.display = "flex";
 
-});
+        }, 1500);
+
+    });
+
+} else {
+    console.error("Birthday screen elements could not be found!");
+}
