@@ -6,41 +6,211 @@
 
 body {
     min-height: 100vh;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    font-family: 'Georgia', serif;
-    background: linear-gradient(135deg, #ffe4ec, #fff0f5, #fce1eb);
+    font-family: Georgia, serif;
     color: #8b3655;
+
+    background:
+        radial-gradient(circle at 20% 20%, #fff6fa, transparent 35%),
+        radial-gradient(circle at 80% 80%, #ffd1e1, transparent 40%),
+        linear-gradient(135deg, #ffe4ec, #fff0f5, #fbd0df);
 }
 
-.container {
-    padding: 30px;
-    max-width: 600px;
+/* Welcome card */
+
+.welcome-screen {
+    width: 90%;
+    max-width: 750px;
+    padding: 55px 30px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+
+    box-shadow: 0 15px 60px rgba(190, 85, 125, 0.15);
+    backdrop-filter: blur(12px);
+
+    animation: appear 2s ease;
+    z-index: 2;
 }
 
-h1 {
-    font-size: 38px;
-    margin-bottom: 20px;
+.welcome-decoration {
+    font-size: 27px;
+    margin-bottom: 35px;
+    animation: float 3s ease-in-out infinite;
 }
 
-p {
-    font-size: 19px;
-    line-height: 1.7;
+.welcome-quote {
+    font-size: 18px;
+    line-height: 1.8;
+    font-style: italic;
+    color: #a34c6c;
+    margin-bottom: 25px;
 }
 
-.heart {
-    font-size: 65px;
-    margin-bottom: 20px;
-    animation: heartbeat 1.3s infinite;
+/* Her name */
+
+.her-name {
+    font-size: clamp(55px, 12vw, 95px);
+    letter-spacing: 12px;
+    color: #c94f7d;
+    margin: 15px 0;
+
+    text-shadow: 0 0 25px rgba(255, 105, 155, 0.35);
+
+    animation: glow 3s ease-in-out infinite alternate;
 }
 
-@keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
+.nickname {
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 22px;
+    color: #9e4565;
+}
+
+.welcome-message {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* Enter button */
+
+.enter-button {
+    padding: 17px 30px;
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #f28caf, #d85d89);
+    color: white;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(216, 93, 137, 0.3);
+
+    transition: 0.3s ease;
+}
+
+.enter-button span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+.enter-button:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(216, 93, 137, 0.45);
+}
+
+.bottom-decoration {
+    margin-top: 40px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #b56b86;
+}
+
+/* Floating petals */
+
+.petals-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.petal {
+    position: absolute;
+    bottom: -50px;
+    animation: rise linear infinite;
+    opacity: 0.7;
+}
+
+/* Animations */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
     }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #f8a9c5;
+    }
+
+    to {
+        text-shadow: 0 0 35px #f28caf, 0 0 55px #ffd1e1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
     50% {
-        transform: scale(1.2);
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile design */
+
+@media (max-width: 600px) {
+
+    .welcome-screen {
+        padding: 40px 20px;
+    }
+
+    .welcome-quote {
+        font-size: 15px;
+    }
+
+    .her-name {
+        letter-spacing: 7px;
+    }
+
+    .nickname {
+        font-size: 17px;
+    }
+
+    .welcome-message {
+        font-size: 16px;
+    }
+
+    .enter-button {
+        padding: 15px 20px;
+        font-size: 11px;
+    }
+
+    .bottom-decoration {
+        font-size: 11px;
     }
 }
