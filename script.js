@@ -1,57 +1,125 @@
-// 🌸 FLOATING FLOWERS AND HEARTS
+// ==========================================
+// 🐼 SNEHA'S LITTLE UNIVERSE
+// Complete Interactive JavaScript
+// ==========================================
+
+
+// ==========================================
+// 1. FLOATING FLOWERS, HEARTS AND PETALS
+// ==========================================
 
 const petalsContainer = document.querySelector(".petals-container");
 
-const decorations = ["🌸", "🌷", "💗", "🌹", "✨", "♡"];
+const decorations = [
+    "🌸",
+    "🌷",
+    "💗",
+    "🌹",
+    "✨",
+    "♡",
+    "💕",
+    "🌺"
+];
 
 function createPetal() {
+
+    if (!petalsContainer) return;
+
     const petal = document.createElement("div");
 
     petal.classList.add("petal");
 
-    petal.innerHTML =
+    petal.textContent =
         decorations[Math.floor(Math.random() * decorations.length)];
 
     petal.style.left = Math.random() * 100 + "vw";
-    petal.style.fontSize = (15 + Math.random() * 20) + "px";
-    petal.style.animationDuration = (7 + Math.random() * 10) + "s";
+
+    petal.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    petal.style.animationDuration =
+        (7 + Math.random() * 10) + "s";
 
     petalsContainer.appendChild(petal);
 
-    setTimeout(() => petal.remove(), 17000);
+    setTimeout(() => {
+        petal.remove();
+    }, 18000);
+
 }
+
+
+// Continuously create floating decorations
 
 setInterval(createPetal, 500);
 
 
-// 💗 HEART AND SPARKLE TRAIL
+// Create a few decorations immediately
+
+for (let i = 0; i < 8; i++) {
+    setTimeout(createPetal, i * 250);
+}
+
+
+
+// ==========================================
+// 2. MAGICAL HEART AND SPARKLE TRAIL
+// ==========================================
 
 let trailCounter = 0;
+
+const trailSymbols = [
+    "💗",
+    "✨",
+    "💕",
+    "✨",
+    "♡",
+    "✨",
+    "💖",
+    "✨"
+];
+
 
 function createSparkle(x, y) {
 
     const sparkle = document.createElement("div");
 
-    const symbols = ["💗", "✨", "💕", "✨", "♡", "✨"];
-
-    sparkle.innerHTML = symbols[trailCounter % symbols.length];
+    sparkle.textContent =
+        trailSymbols[trailCounter % trailSymbols.length];
 
     trailCounter++;
 
     sparkle.style.position = "fixed";
+
     sparkle.style.left = x + "px";
+
     sparkle.style.top = y + "px";
+
     sparkle.style.pointerEvents = "none";
+
     sparkle.style.fontSize = "25px";
+
     sparkle.style.zIndex = "99999";
-    sparkle.style.filter = "drop-shadow(0 0 8px #ff69b4)";
+
+    sparkle.style.userSelect = "none";
+
+    sparkle.style.filter =
+        "drop-shadow(0 0 8px #ff69b4)";
 
     document.body.appendChild(sparkle);
 
+
     sparkle.animate(
         [
-            { opacity: 1, transform: "scale(1) translateY(0)" },
-            { opacity: 0, transform: "scale(0.2) translateY(-45px)" }
+            {
+                opacity: 1,
+                transform: "scale(1) translateY(0)"
+            },
+
+            {
+                opacity: 0,
+                transform: "scale(0.2) translateY(-45px)"
+            }
         ],
         {
             duration: 1000,
@@ -59,25 +127,99 @@ function createSparkle(x, y) {
         }
     );
 
-    setTimeout(() => sparkle.remove(), 1000);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 1000);
+
 }
+
+
+
+// Desktop mouse interaction
+
+let lastSparkleTime = 0;
+
+document.addEventListener("pointermove", (event) => {
+
+    // Ignore touch movement here.
+    // Mobile touch is handled separately.
+
+    if (event.pointerType === "touch") return;
+
+    const currentTime = Date.now();
+
+    if (currentTime - lastSparkleTime > 65) {
+
+        createSparkle(
+            event.clientX,
+            event.clientY
+        );
+
+        lastSparkleTime = currentTime;
+
+    }
+
 });
 
 
-// 🎂 ENTER THE LITTLE UNIVERSE
 
-const enterButton = document.getElementById("enterButton");
+// ==========================================
+// 3. MOBILE TOUCH SPARKLES
+// ==========================================
 
-const welcomeScreen = document.querySelector(".welcome-screen");
+document.addEventListener("touchstart", (event) => {
 
-const birthdayScreen = document.getElementById("birthdayScreen");
+    const touch = event.touches[0];
 
-if (enterButton && welcomeScreen && birthdayScreen) {
+    if (!touch) return;
+
+    createSparkle(
+        touch.clientX,
+        touch.clientY
+    );
+
+});
+
+
+
+// ==========================================
+// 4. ENTER THE LITTLE UNIVERSE
+// ==========================================
+
+const enterButton =
+    document.getElementById("enterButton");
+
+const welcomeScreen =
+    document.querySelector(".welcome-screen");
+
+const birthdayScreen =
+    document.getElementById("birthdayScreen");
+
+
+
+if (
+    enterButton &&
+    welcomeScreen &&
+    birthdayScreen
+) {
 
     enterButton.addEventListener("click", function () {
 
-        welcomeScreen.style.transition = "opacity 1.5s ease";
+        // Prevent repeated clicks
+
+        enterButton.disabled = true;
+
+
+        // Begin welcome screen fade-out
+
+        welcomeScreen.style.transition =
+            "opacity 1.5s ease";
+
         welcomeScreen.style.opacity = "0";
+
+
+        // Reveal birthday screen
 
         setTimeout(() => {
 
@@ -85,10 +227,38 @@ if (enterButton && welcomeScreen && birthdayScreen) {
 
             birthdayScreen.style.display = "flex";
 
+            birthdayScreen.style.opacity = "0";
+
+            birthdayScreen.style.transition =
+                "opacity 1.5s ease";
+
+
+            // Allow the browser to apply the initial state
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    birthdayScreen.style.opacity = "1";
+
+                });
+
+            });
+
         }, 1500);
 
     });
 
 } else {
-    console.error("Birthday screen elements could not be found!");
+
+    console.error(
+        "Website error: Welcome screen, birthday screen or ENTER button is missing."
+    );
+
 }
+
+
+
+// ==========================================
+// ❤️ END OF SNEHA'S LITTLE UNIVERSE
+// ==========================================
