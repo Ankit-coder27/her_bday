@@ -262,3 +262,62 @@ if (
 // ==========================================
 // ❤️ END OF SNEHA'S LITTLE UNIVERSE
 // ==========================================
+// 🎂 MAKE A WISH INTERACTION
+
+const wishButton = document.getElementById("wishButton");
+const wishMessage = document.getElementById("wishMessage");
+const confettiContainer = document.getElementById("confetti-container");
+
+if (wishButton && wishMessage && confettiContainer) {
+
+    wishButton.addEventListener("click", function () {
+
+        // Blow out the candles
+        document.querySelectorAll(".flame").forEach(flame => {
+            flame.style.display = "none";
+        });
+
+        // Reveal the birthday wish
+        wishMessage.style.display = "block";
+
+        // Change button text
+        wishButton.textContent = "YOUR WISH IS SENT! 💗";
+        wishButton.disabled = true;
+
+        // Create magical confetti
+        const confettiSymbols = ["💗", "🌸", "✨", "💕", "🌹", "🎉"];
+
+        for (let i = 0; i < 80; i++) {
+
+            const piece = document.createElement("div");
+
+            piece.textContent =
+                confettiSymbols[Math.floor(Math.random() * confettiSymbols.length)];
+
+            piece.style.position = "absolute";
+            piece.style.left = Math.random() * 100 + "vw";
+            piece.style.top = "-30px";
+            piece.style.fontSize = (15 + Math.random() * 20) + "px";
+
+            confettiContainer.appendChild(piece);
+
+            piece.animate(
+                [
+                    { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+                    {
+                        transform: `translateY(${window.innerHeight + 100}px) rotate(720deg)`,
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 3000 + Math.random() * 3000,
+                    easing: "ease-in"
+                }
+            );
+
+            setTimeout(() => piece.remove(), 6500);
+        }
+
+    });
+
+}
