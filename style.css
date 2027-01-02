@@ -830,6 +830,40 @@ body {
     position: relative;
     z-index: 2;
 }
+/* 🦋 FLOATING BUTTERFLIES */
+
+.butterfly {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px #ff69b4);
+    animation: butterflyFlight 12s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes butterflyFlight {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-15deg);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(100px, -70px) rotate(15deg);
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(180px, 30px) rotate(-15deg);
+    }
+}
 
 
     
