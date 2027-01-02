@@ -788,6 +788,11 @@ body {
         transform: translateY(0);
     }
 }
+.flower-item.selected-flower {
+    outline: 5px solid deeppink !important;
+    background: #ffc0cb !important;
+    transform: scale(1.2) !important;
+}
 
     
 
