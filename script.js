@@ -326,3 +326,29 @@ if (wishButton && wishMessage && confettiContainer) {
     });
 
 }
+// 🌷 MAGICAL FLOWER INTERACTIONS
+
+const flowerItems = document.querySelectorAll(".flower-item");
+const flowerMessage = document.getElementById("flowerMessage");
+
+flowerItems.forEach(function(flower) {
+    flower.addEventListener("click", function() {
+
+        const message = flower.getAttribute("data-message");
+
+        flowerMessage.textContent = message;
+        flowerMessage.style.display = "block";
+
+        flowerItems.forEach(function(item) {
+            item.classList.remove("selected-flower");
+        });
+
+        flower.classList.add("selected-flower");
+
+        flowerMessage.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+});
