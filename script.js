@@ -195,6 +195,8 @@ const welcomeScreen =
 
 const birthdayScreen =
     document.getElementById("birthdayScreen");
+const flowerGarden=
+    document.getElementById("flowerGarden");
 
 
 
@@ -226,6 +228,7 @@ if (
             welcomeScreen.style.display = "none";
 
             birthdayScreen.style.display = "flex";
+            flowerGarden.style.display="block";
             birthdayScreen.style.position = "relative";
             birthdayScreen.style.inset = "auto";
 
