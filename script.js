@@ -378,3 +378,22 @@ if (butterflyContainer) {
         butterflyContainer.appendChild(butterfly);
     });
 }
+// ✨ CREATE MAGICAL FIREFLIES
+
+const garden = document.getElementById("flowerGarden");
+
+if (garden) {
+    for (let i = 0; i < 25; i++) {
+        const firefly = document.createElement("div");
+
+        firefly.classList.add("firefly");
+
+        firefly.style.left = Math.random() * 95 + "%";
+        firefly.style.top = Math.random() * 95 + "%";
+
+        firefly.style.animationDelay = Math.random() * 6 + "s";
+        firefly.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+        garden.appendChild(firefly);
+    }
+}
