@@ -352,3 +352,29 @@ flowerItems.forEach(function(flower) {
 
     });
 });
+// 🦋 CREATE MAGICAL FLOATING BUTTERFLIES
+
+const butterflyContainer = document.getElementById("butterflyContainer");
+
+if (butterflyContainer) {
+    const butterflyPositions = [
+        { left: "10%", top: "15%" },
+        { left: "75%", top: "20%" },
+        { left: "25%", top: "65%" },
+        { left: "85%", top: "70%" },
+        { left: "50%", top: "40%" }
+    ];
+
+    butterflyPositions.forEach(function(position, index) {
+        const butterfly = document.createElement("div");
+
+        butterfly.classList.add("butterfly");
+        butterfly.textContent = "🦋";
+
+        butterfly.style.left = position.left;
+        butterfly.style.top = position.top;
+        butterfly.style.animationDelay = (index * 2) + "s";
+
+        butterflyContainer.appendChild(butterfly);
+    });
+}
