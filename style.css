@@ -600,4 +600,11 @@ body {
         padding: 20px;
     }
 
+}/* Allow the birthday page and garden to scroll together */
+
+.birthday-screen {
+    position: relative;
+    inset: auto;
+    min-height: 100vh;
 }
+
