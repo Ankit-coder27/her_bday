@@ -226,6 +226,8 @@ if (
             welcomeScreen.style.display = "none";
 
             birthdayScreen.style.display = "flex";
+            birthdayScreen.style.position = "relative";
+            birthdayScreen.style.inset = "auto";
 
             birthdayScreen.style.opacity = "0";
 
