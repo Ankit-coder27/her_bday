@@ -397,3 +397,22 @@ if (garden) {
         garden.appendChild(firefly);
     }
 }
+// ✨ CREATE MAGICAL GARDEN SPARKLES
+
+const sparkleGarden = document.getElementById("flowerGarden");
+
+if (sparkleGarden) {
+    for (let i = 0; i < 35; i++) {
+        const sparkle = document.createElement("div");
+
+        sparkle.classList.add("garden-sparkle");
+
+        sparkle.style.left = Math.random() * 98 + "%";
+        sparkle.style.top = Math.random() * 98 + "%";
+
+        sparkle.style.animationDelay = Math.random() * 3 + "s";
+        sparkle.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+        sparkleGarden.appendChild(sparkle);
+    }
+}
