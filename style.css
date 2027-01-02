@@ -216,17 +216,24 @@ body {
 }
 /* 🎂 BIRTHDAY CELEBRATION SCREEN */
 
+/* 🎂 BIRTHDAY CELEBRATION SCREEN */
+
 .birthday-screen {
-    position: fixed;
-    inset: 0;
+    position: relative;
+    inset: auto;
     z-index: 10;
 
     display: none;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
     text-align: center;
-    padding: 25px;
+    padding: 60px 25px;
+
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
 
     background:
         radial-gradient(circle at top, #8b315c, transparent 55%),
@@ -234,6 +241,8 @@ body {
 
     color: #fff5f8;
 }
+
+
 
 .birthday-content {
     max-width: 750px;
