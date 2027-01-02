@@ -864,6 +864,48 @@ body {
         transform: translate(180px, 30px) rotate(-15deg);
     }
 }
+/* ✨ MAGICAL GLOWING FIREFLIES */
+
+.firefly {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff6a5;
+    box-shadow:
+        0 0 8px #fff6a5,
+        0 0 18px #ffd700,
+        0 0 30px #ffb6c1;
+    opacity: 0;
+    pointer-events: none;
+    animation: fireflyFloat 6s ease-in-out infinite;
+}
+
+@keyframes fireflyFloat {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: translate(35px, -45px);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-20px, -80px);
+    }
+}
+
 
 
     
