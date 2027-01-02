@@ -905,6 +905,34 @@ body {
         transform: translate(-20px, -80px);
     }
 }
+/* ✨ MAGICAL GARDEN SPARKLES */
+
+.garden-sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 6px #fff,
+        0 0 12px #ffb6d9,
+        0 0 20px #ffd700;
+    pointer-events: none;
+    z-index: 1;
+    animation: sparkleTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+    0%, 100% {
+        opacity: 0.1;
+        transform: scale(0.4);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
 
 
 
