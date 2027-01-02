@@ -600,6 +600,133 @@ body {
     }
 
 }
+/* =================================
+   🌷 SNEHA'S MAGICAL FLOWER GARDEN
+================================= */
+
+.flower-garden {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 80px 20px;
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at top, #ffe4ef, transparent 60%),
+        linear-gradient(135deg, #fff0f6, #f8c5da, #e9a9c5);
+
+    color: #71304e;
+}
+
+.garden-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+.garden-subtitle {
+    color: #a44d70;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.garden-content h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    color: #923d62;
+    margin-bottom: 20px;
+}
+
+.garden-description {
+    max-width: 600px;
+    margin: 0 auto 50px;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.flower-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.flower-item {
+    min-height: 160px;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(12px);
+
+    color: #873b5b;
+    font-size: 55px;
+
+    cursor: pointer;
+    transition: 0.4s ease;
+
+    box-shadow: 0 10px 30px rgba(160,70,110,0.12);
+}
+
+.flower-item span {
+    display: block;
+    font-size: 15px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.flower-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.75);
+    box-shadow: 0 15px 35px rgba(160,70,110,0.25);
+}
+
+.flower-message {
+    display: none;
+    max-width: 550px;
+    margin: 45px auto 0;
+    padding: 30px;
+
+    background: rgba(255,255,255,0.65);
+    border-radius: 25px;
+
+    font-size: 19px;
+    line-height: 1.8;
+
+    box-shadow: 0 10px 35px rgba(160,70,110,0.15);
+}
+
+.garden-footer {
+    margin-top: 55px;
+    font-style: italic;
+    font-size: 17px;
+    color: #923d62;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .flower-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .flower-item {
+        min-height: 130px;
+        font-size: 42px;
+    }
+
+    .flower-item span {
+        font-size: 12px;
+    }
+
+    .flower-garden {
+        padding: 60px 15px;
+    }
+
+}
 
     
 
